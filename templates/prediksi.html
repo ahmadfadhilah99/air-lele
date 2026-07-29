@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Prediksi Kualitas Air — MayFarm{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-header">
+    <div class="section-container">
+        <span class="section-badge">Machine Learning</span>
+        <h1 class="page-header-title">Prediksi Kualitas Air</h1>
+        <p class="page-header-subtitle">Masukkan nilai TDS dan frekuensi pakan hari ini. Sistem akan menghitung sisa
+            hari kelayakan air kolam Anda secara otomatis.</p>
+    </div>
+</section>
+
+<!-- ============ PREDICTION SECTION ============ -->
+<section class="section">
+    <div class="section-container">
+        <div class="predict-layout">
+            <!-- Form Input (Kiri) -->
+            <div class="card form-card animate-on-scroll">
+                <div class="card-header-icon">
+                    <span><i class="fa-solid fa-pen-to-square"></i></span>
+                    <h2>Cek Kelayakan Air</h2>
+                </div>
+                <form id="predictForm">
+                    <div class="input-group">
+                        <label for="tdsInput">Nilai TDS Saat Ini (ppm)</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-ruler"></i></span>
+                            <input type="number" id="tdsInput" name="tds" placeholder="Contoh: 450" required min="0">
+                        </div>
+                        <span class="input-hint">Masukkan nilai yang tertera pada TDS Meter Anda</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="pakanInput">Frekuensi Pemberian Pakan (kali)</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-fish"></i></span>
+                            <input type="number" id="pakanInput" name="pakan" placeholder="Berapa kali pakan hari ini?"
+                                required min="0">
+                        </div>
+                        <span class="input-hint">Jumlah pemberian pakan pada hari ini</span>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+                        <span id="btnText"><i class="fa-solid fa-microscope"></i> Prediksi Kelayakan</span>
+                        <div class="spinner" id="spinner" style="display: none;"></div>
+                    </button>
+
+                    <!-- Error Box -->
+                    <div id="errorBox" class="error-msg" style="display: none;"></div>
+                </form>
+            </div>
+
+            <!-- Hasil Prediksi (Kanan) -->
+            <div class="card result-card animate-on-scroll" id="resultCard" style="display: none;">
+                <div class="card-header-icon">
+                    <span><i class="fa-solid fa-chart-column"></i></span>
+                    <h2>Hasil Analisis & Prediksi</h2>
+                </div>
+
+                <!-- Grid Info Input -->
+                <div class="data-grid">
+                    <div class="data-item">
+                        <span class="label">TDS Input</span>
+                        <span class="value" id="resTDS">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Frekuensi Pakan</span>
+                        <span class="value" id="resPakan">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Dari Kuras Terakhir</span>
+                        <span class="value" id="resKuras">-</span>
+                    </div>
+                </div>
+
+                <!-- Box Prediksi Utama -->
+                <div class="final-prediction" id="predictionBox">
+                    <div class="days-circle" id="daysCircle">
+                        <span class="days-value" id="resDays">-</span>
+                        <span class="days-label">Hari</span>
+                    </div>
+                    <p class="prediction-text" id="resMessage">-</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ HISTORY SECTION ============ -->
+        <div class="card history-card animate-on-scroll" id="historySection">
+            <div class="card-header-icon">
+                <span><i class="fa-solid fa-clock-rotate-left"></i></span>
+                <h2>Riwayat 3 Rekomendasi Terakhir</h2>
+            </div>
+            <p class="history-desc">Data di bawah ini menampilkan 3 hasil prediksi terakhir yang dapat digunakan pemilik
+                kolam untuk memantau kondisi air tanpa harus turun langsung ke lapangan.</p>
+            <div class="table-responsive">
+                <table class="history-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>TDS (ppm)</th>
+                            <th>Frek. Pakan</th>
+                            <th>Sisa Kuras (hari)</th>
+                            <th>Rekomendasi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr id="historyEmpty">
+                            <td colspan="5" class="history-empty">Belum ada data rekomendasi. Lakukan prediksi pertama
+                                Anda!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

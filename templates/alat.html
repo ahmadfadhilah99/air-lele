@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Alat & Parameter — MayFarm{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-header">
+    <div class="section-container">
+        <span class="section-badge">Peralatan</span>
+        <h1 class="page-header-title">Alat & Parameter</h1>
+        <p class="page-header-subtitle">Penjelasan lengkap mengenai alat ukur TDS Meter, parameter kualitas air yang
+            digunakan, serta cara pencatatan data melalui Google Sheets.</p>
+    </div>
+</section>
+
+<!-- ============ TDS METER ============ -->
+<section class="section">
+    <div class="section-container">
+        <div class="content-block animate-on-scroll">
+            <div class="content-icon-header">
+                <div class="icon-circle"><i class="fa-solid fa-wrench"></i></div>
+                <div>
+                    <h2>TDS Meter</h2>
+                    <p class="text-muted">Alat ukur utama yang digunakan dalam sistem ini</p>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="two-col-layout">
+                    <div class="col-text">
+                        <h3>Apa itu TDS Meter?</h3>
+                        <p><strong>TDS Meter</strong> (Total Dissolved Solids Meter) adalah alat portabel yang digunakan
+                            untuk mengukur jumlah total zat terlarut dalam air. Zat terlarut ini meliputi mineral,
+                            garam, logam, dan senyawa organik maupun anorganik yang larut dalam air.</p>
+                        <p>Alat ini bekerja dengan mengukur <strong>konduktivitas elektrik</strong> (EC) air, kemudian
+                            mengkonversinya menjadi nilai TDS dalam satuan <strong>ppm (parts per million)</strong> atau
+                            <strong>mg/L</strong>.
+                        </p>
+
+                        <h3 style="margin-top: 1.5rem;">Cara Menggunakan TDS Meter</h3>
+                        <div class="usage-steps">
+                            <div class="usage-step">
+                                <div class="usage-step-num">1</div>
+                                <p>Nyalakan alat TDS Meter dengan menekan tombol ON/OFF</p>
+                            </div>
+                            <div class="usage-step">
+                                <div class="usage-step-num">2</div>
+                                <p>Celupkan ujung probe sensor ke dalam air kolam (kedalaman ±2-3 cm)</p>
+                            </div>
+                            <div class="usage-step">
+                                <div class="usage-step-num">3</div>
+                                <p>Tunggu 5-10 detik hingga angka pada layar stabil</p>
+                            </div>
+                            <div class="usage-step">
+                                <div class="usage-step-num">4</div>
+                                <p>Catat nilai TDS yang tertera pada layar (dalam satuan ppm)</p>
+                            </div>
+                            <div class="usage-step">
+                                <div class="usage-step-num">5</div>
+                                <p>Masukkan nilai tersebut ke dalam form prediksi pada sistem ini</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-visual">
+                        <div class="visual-card tds-visual">
+                            <img src="{{ url_for('static', filename='img/tds.jpeg') }}" alt="TDS Meter"
+                                style="width: 100%; border-radius: 12px; object-fit: cover;">
+                            <p class="visual-caption">Alat TDS Meter</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PARAMETER KUALITAS AIR ============ -->
+<section class="section section-alt">
+    <div class="section-container">
+        <div class="content-block animate-on-scroll">
+            <div class="content-icon-header">
+                <div class="icon-circle"><i class="fa-solid fa-droplet"></i></div>
+                <div>
+                    <h2>Parameter Kualitas Air</h2>
+                    <p class="text-muted">Tiga parameter yang menjadi input model prediksi</p>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="param-cards">
+                    <div class="param-card">
+                        <div class="param-header">
+                            <span class="param-icon"><i class="fa-solid fa-ruler"></i></span>
+                            <h3>TDS (Total Dissolved Solids)</h3>
+                        </div>
+                        <div class="param-body">
+                            <p>Mengukur jumlah total zat padat terlarut dalam air. Semakin tinggi nilai TDS, semakin
+                                banyak kontaminan dan limbah organik (sisa pakan, kotoran ikan) yang terakumulasi. Nilai
+                                TDS yang terlalu tinggi mengindikasikan air sudah tidak ideal untuk kehidupan ikan lele.
+                            </p>
+                            <div class="param-detail">
+                                <span class="detail-label">Satuan:</span>
+                                <span class="detail-value">ppm (parts per million)</span>
+                            </div>
+                            <div class="param-detail">
+                                <span class="detail-label">Rentang Ideal Lele:</span>
+                                <span class="detail-value">100 – 1.200 ppm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="param-card">
+                        <div class="param-header">
+                            <span class="param-icon"><i class="fa-solid fa-fish"></i></span>
+                            <h3>Frekuensi Pemberian Pakan</h3>
+                        </div>
+                        <div class="param-body">
+                            <p>Jumlah berapa kali pakan diberikan pada hari ini. Pemberian pakan yang berlebihan
+                                menyebabkan sisa pakan mengendap dan meningkatkan kadar amonia serta zat terlarut dalam
+                                air, sehingga mempercepat penurunan kualitas air kolam.</p>
+                            <div class="param-detail">
+                                <span class="detail-label">Satuan:</span>
+                                <span class="detail-value">kali per hari</span>
+                            </div>
+                            <div class="param-detail">
+                                <span class="detail-label">Rentang Umum:</span>
+                                <span class="detail-value">0 – 3 kali</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="param-card">
+                        <div class="param-header">
+                            <span class="param-icon"><i class="fa-regular fa-calendar-days"></i></span>
+                            <h3>Hari Sejak Kuras Terakhir</h3>
+                        </div>
+                        <div class="param-body">
+                            <p>Durasi hari yang telah berlalu sejak air kolam terakhir kali dikuras/diganti. Parameter
+                                ini diambil otomatis dari Google Sheets berdasarkan tanggal pencatatan kuras terakhir.
+                                Semakin lama tidak dikuras, semakin menurun kualitas air.</p>
+                            <div class="param-detail">
+                                <span class="detail-label">Satuan:</span>
+                                <span class="detail-value">hari</span>
+                            </div>
+                            <div class="param-detail">
+                                <span class="detail-label">Sumber Data:</span>
+                                <span class="detail-value">Otomatis dari Google Sheets</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,26 @@
+[
+  {
+    "tanggal": "30/07/2026",
+    "tds": 880.0,
+    "pakan": 2.0,
+    "hari_sejak_kuras": 2,
+    "prediksi_hari": 5,
+    "pesan": "Air diperkirakan masih layak selama 5 hari lagi sebelum perlu dilakukan pengurasan."
+  },
+  {
+    "tanggal": "29/07/2026",
+    "tds": 850.0,
+    "pakan": 2.0,
+    "hari_sejak_kuras": 1,
+    "prediksi_hari": 6,
+    "pesan": "Air diperkirakan masih layak selama 6 hari lagi sebelum perlu dilakukan pengurasan."
+  },
+  {
+    "tanggal": "29/07/2026",
+    "tds": 700.0,
+    "pakan": 2.0,
+    "hari_sejak_kuras": 1,
+    "prediksi_hari": 6,
+    "pesan": "Air diperkirakan masih layak selama 6 hari lagi sebelum perlu dilakukan pengurasan."
+  }
+]

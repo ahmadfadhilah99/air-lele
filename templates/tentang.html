@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang Sistem — MayFarm{% endblock %}
+
+{% block content %}
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-header">
+    <div class="section-container">
+        <span class="section-badge">Informasi</span>
+        <h1 class="page-header-title">Tentang Sistem</h1>
+        <p class="page-header-subtitle">Teknologi yang digunakan
+            dalam membangun sistem prediksi kualitas air kolam ikan lele.</p>
+    </div>
+</section>
+
+<!-- ============ DECISION TREE ============ -->
+<section class="section section-alt">
+    <div class="section-container">
+        <div class="content-block animate-on-scroll">
+            <div class="content-icon-header">
+                <div class="icon-circle"><i class="fa-solid fa-network-wired"></i></div>
+                <div>
+                    <h2>Algoritma Decision Tree Regression</h2>
+                    <p class="text-muted">Model machine learning yang digunakan dalam sistem</p>
+                </div>
+            </div>
+            <div class="content-body">
+                <p><strong>Decision Tree Regression</strong> adalah algoritma supervised learning yang bekerja dengan
+                    memecah data menjadi subset-subset yang lebih kecil berdasarkan aturan keputusan (decision rules).
+                    Setiap node internal merepresentasikan pengujian terhadap sebuah fitur, setiap cabang
+                    merepresentasikan hasil pengujian, dan setiap leaf node merepresentasikan nilai prediksi.</p>
+
+                <div class="info-cards-grid">
+                    <div class="info-card">
+                        <h4><i class="fa-solid fa-inbox"></i> Input (Fitur)</h4>
+                        <ul>
+                            <li><strong>TDS</strong> — Nilai Total Dissolved Solids (ppm)</li>
+                            <li><strong>PemberianPakan</strong> — Frekuensi pakan hari ini (kali)</li>
+                            <li><strong>HariSejakKuras</strong> — Durasi hari sejak kuras terakhir</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fa-solid fa-paper-plane"></i> Output (Target)</h4>
+                        <ul>
+                            <li><strong>SisaHari</strong> — Estimasi berapa hari lagi air masih layak sebelum perlu
+                                dikuras</li>
+                        </ul>
+                        <p class="text-muted" style="margin-top: 0.5rem; font-size: 0.9rem;">Rentang output: 0–10 hari
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><i class="fa-solid fa-lightbulb"></i> Mengapa Decision Tree?</h4>
+                    <ul>
+                        <li><strong>Interpretable</strong> — Hasil model mudah dipahami karena berupa aturan if-else
+                        </li>
+                        <li><strong>Tidak memerlukan normalisasi</strong> — Data tidak perlu di-scale terlebih dahulu
+                        </li>
+                        <li><strong>Cepat</strong> — Proses training dan prediksi sangat ringan secara komputasi</li>
+                        <li><strong>Cocok untuk data non-linear</strong> — Mampu menangkap hubungan kompleks antar fitur
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ARSITEKTUR ============ -->
+<section class="section">
+    <div class="section-container">
+        <div class="content-block animate-on-scroll">
+            <div class="content-icon-header">
+                <div class="icon-circle"><i class="fa-solid fa-sitemap"></i></div>
+                <div>
+                    <h2>Arsitektur Sistem</h2>
+                    <p class="text-muted">Komponen-komponen pembangun sistem</p>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="arch-grid">
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <h4>Frontend</h4>
+                        <p>HTML5, CSS3, JavaScript Vanilla — Antarmuka pengguna yang responsif dan interaktif.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-brands fa-python"></i></div>
+                        <h4>Backend</h4>
+                        <p>Python Flask — Menerima request, memproses data, dan menjalankan model prediksi.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h4>ML Model</h4>
+                        <p>Scikit-Learn Decision Tree — Model terlatih yang disimpan dan dimuat sebagai file .joblib.
+                        </p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-chart-column"></i></div>
+                        <h4>Data Source</h4>
+                        <p>Google Sheets API — Pencatatan aktivitas kolam secara real-time via spreadsheet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

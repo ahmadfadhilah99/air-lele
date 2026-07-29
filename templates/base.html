@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sistem Prediksi Kualitas Air Kolam Ikan Lele berbasis Machine Learning Decision Tree Regression dan Integrasi Google Sheets">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-brand">
+                <span class="brand-text">MayFarm</span>
+            </a>
+
+            <!-- Hamburger Toggle (Mobile) -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <!-- Nav Links -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{{ url_for('home') }}"
+                        class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Beranda</a></li>
+                <li><a href="{{ url_for('tentang') }}"
+                        class="nav-link {% if request.endpoint == 'tentang' %}active{% endif %}">Tentang</a></li>
+                <li><a href="{{ url_for('alat') }}"
+                        class="nav-link {% if request.endpoint == 'alat' %}active{% endif %}">Alat & Parameter</a></li>
+                <li><a href="{{ url_for('prediksi') }}"
+                        class="nav-link nav-cta {% if request.endpoint == 'prediksi' %}active{% endif %}"><i
+                            class="fa-solid fa-microscope"></i> Prediksi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3> MayFarm</h3>
+                    <p>Sistem Prediksi Kualitas Air Kolam Ikan Lele berbasis Machine Learning dan integrasi Google
+                        Sheets untuk membantu memprediksi waktu optimal pergantian air.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="{{ url_for('home') }}">Beranda</a></li>
+                        <li><a href="{{ url_for('tentang') }}">Tentang Sistem</a></li>
+                        <li><a href="{{ url_for('alat') }}">Alat & Parameter</a></li>
+                        <li><a href="{{ url_for('prediksi') }}">Prediksi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Teknologi</h4>
+                    <ul>
+                        <li>Python & Flask</li>
+                        <li>Scikit-Learn (Decision Tree)</li>
+                        <li>HTML, CSS, JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 — MayFarm</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
